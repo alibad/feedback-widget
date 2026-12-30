@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { createElement, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -361,6 +361,10 @@ export default function Home() {
           ]}
           cta={{ label: 'Install the skill', href: '#install' }}
         />
+        <script src="https://www.humanquest.net/embed/hq-ai-path.js" async />
+        {createElement('hq-ai-path', { 'data-stop': 'feedback' },
+          <a href="https://www.humanquest.net/ai-patterns">Human Quest · AI Path</a>
+        )}
 
         <main id="main">
           <div data-feedback-label="Hero introduction">
