@@ -56,7 +56,7 @@ Use one of these modes as the baseline:
 
 ### Core — default when the request is general
 
-- title, description, category, page/route context;
+- one note, a derived title and safe page context. Keep any required routing category internal.
 - optional DOM element metadata on web, without a screenshot;
 - server-side issue creation in GitHub or Linear;
 - no cloud storage, microphone, screen capture, attachments, raw HTML, console logs, or network logs.
@@ -91,6 +91,17 @@ Do not force a feature-selection interview when the user already specified the s
 
 ## 4. Implement the shared model and UI
 
+### Default reporting experience
+
+- Open a single composer with one note field. Leave out bug, feature and general category choices. Keep any routing classification server-side. Use a microphone icon with a screen reader label and a clear stop state. Distinguish dictation from attaching audio.
+- Make **Send** the only submission step. Put a visible, removable thumbnail and a concise disclosure of the recipient and included context in the composer. Keep raw user agents, IDs and diagnostic dumps out of the UI. Prefer the minimum useful context, with controls for optional data.
+- When the host enables automatic screenshots, capture only the app surface on intentional feedback activation, before overlays appear. Omit sensitive screens and masked regions. Capture locally, show the preview, and never upload before Send. Leave the composer usable if capture fails.
+- Tapping an image opens a full-height editor. Fit the image between safe-area controls, preserve its aspect ratio on rotation, and use accessible icons for markup, opaque redaction, undo, redo, cancel and apply. Flatten redactions before upload.
+- After a durable local handoff, return to the previous screen immediately. Give each submitted report a stable idempotency key. Retry interrupted uploads in the background or on relaunch, surface pending or failed delivery discreetly, and delete the queued copy on confirmation. If handoff fails, preserve the editable draft. Never claim delivery before the provider confirms.
+- Put a movable feedback button toggle in Settings when a floating shortcut is supported. Keep clear of system insets, the keyboard and primary controls. Make shake activation opt-in.
+- Exercise the complete flow on a phone, including interrupted delivery, reopening the composer, screenshot removal, keyboard dismissal and one-handed markup. Verify one logical submission produces one issue.
+
+
 For web, use a client-side store consistent with the project. [captures-model.md](references/captures-model.md) defines the unified `captures[]` model.
 
 Required state behavior:
@@ -103,7 +114,7 @@ Required state behavior:
 
 Build with the host design system and tokens. Support keyboard navigation, visible focus, Escape behavior, status announcements, 44px touch targets, reduced motion, and correct RTL positioning. Do not add a new UI framework merely for the widget.
 
-Use mature host primitives for form controls instead of leaving prominent feedback UI at browser-default quality. If the host uses shadcn/ui, or the user explicitly requests it, use source-owned shadcn components such as `Select`, `Dialog`, `Textarea`, and `Button` with the host tokens. In particular, use shadcn `Select` for category and area pickers rather than styling a raw `<select>` to imitate it. Preserve labels through `aria-labelledby`/`Label`, render popup content in the provided portal, keep the menu above the dialog overlay, and verify keyboard selection, focus return, checked indicators, long labels, and the one-column mobile layout. If shadcn is absent and was not requested, reuse the existing design system rather than importing a framework solely for this widget.
+Use mature host primitives for form controls instead of leaving prominent feedback UI at browser-default quality. If the host uses shadcn/ui, or the user explicitly requests it, use source-owned shadcn components such as `Select`, `Dialog`, `Textarea`, and `Button` with the host tokens. For any required destination picker use the host’s accessible themed controls. Preserve labels through `aria-labelledby`/`Label`, render popup content in the provided portal, keep the menu above the dialog overlay, and verify keyboard selection, focus return, checked indicators, long labels, and the one-column mobile layout. If shadcn is absent and was not requested, reuse the existing design system rather than importing a framework solely for this widget.
 
 For optional components, read the matching reference before implementation:
 
@@ -159,7 +170,7 @@ Mount the widget once per relevant app shell or role layout. Check nested layout
 
 If the host already exposes a feedback command or toolbar item, connect it to the shared store and hide the floating trigger through an explicit prop or store field. Do not remove unrelated support/contact channels.
 
-Use the app's localization system when present. Otherwise keep copy centralized in a small translation object; preserve stable API category values while localizing labels. Mirror fixed positioning for RTL.
+Use the app's localization system when present. Otherwise keep copy centralized in a small translation object; keep legacy API category values internal. Mirror fixed positioning for RTL.
 
 ## 8. Verify before calling it complete
 
