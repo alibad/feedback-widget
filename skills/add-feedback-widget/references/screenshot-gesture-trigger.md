@@ -76,8 +76,7 @@ Required gates:
 - feature opt-in is on;
 - feedback itself has not been hidden/disabled;
 - no feedback/annotator/confirmation is already active;
-- debounce/cooldown prevents duplicate OS events;
-- current route is not marked sensitive (`feedbackCaptureAllowed == false`).
+- debounce/cooldown prevents duplicate OS events.
 
 After confirmation, set the overlay-active flag before capture so a second event cannot nest annotators. Clear it in `finally`.
 
@@ -117,6 +116,6 @@ Test with a fake watcher and assert:
 - opted-in signal opens only the confirmation;
 - declining performs no capture;
 - confirming captures the app view and opens a removable preview;
-- disabled/hidden feedback, sensitive routes, active overlays, and rapid duplicate signals do nothing;
+- disabled/hidden feedback, active overlays, and rapid duplicate signals do nothing;
 - disposal cancels the watcher;
 - the normal Flutter widget test suite produces no platform-channel errors.

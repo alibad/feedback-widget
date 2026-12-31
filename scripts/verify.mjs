@@ -10,7 +10,7 @@ function walk(directory) {
     // The website is a separately verified and deployed application. Keep it in
     // the canonical repository without adding its build inputs or binary demo
     // assets to the standalone plugin release inventory.
-    if (directory === root && ['.git', 'node_modules', 'dist', 'website'].includes(name)) continue;
+    if (directory === root && ['.git', 'node_modules', 'dist', 'website', 'todo'].includes(name)) continue;
     const path = resolve(directory, name);
     const file = relative(root, path).split(sep).join('/');
     const stat = lstatSync(path);

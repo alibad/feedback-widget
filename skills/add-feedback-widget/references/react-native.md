@@ -36,8 +36,8 @@ A mobile bundle is extractable. **Never embed GitHub or Linear credentials in a 
 
 Every issue gets `feedback` + a **`source:*`** label and a `[source]` title prefix so issues stay filterable by origin:
 
-- Labels: configured `feedback` + `source:app` (or `source:web`) + a category; Linear uses validated label UUIDs, not GitHub label names.
-- Title: `[app] <Category>: <short summary>` — e.g. `[app] Bug: settings reset after relaunch`.
+- Labels: configured `feedback` + `source:app` (or `source:web`); Linear uses validated label UUIDs, not GitHub label names.
+- Title: `[app] <first line of the note>` — e.g. `[app] Settings reset after relaunch`.
 - A shared private inbox is a useful default, but preserve an existing per-product repository decision. Never route customer data to a public repository without explicit approval.
 - A GitHub retry without labels is allowed only after a confirmed pre-creation label validation failure. Do not retry arbitrary 422s or uncertain Linear creates. Verify labels during authorized setup.
 
@@ -72,7 +72,7 @@ import { Modal, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-n
   >
     <View style={styles.sheet}>                          // { maxHeight: '88%', paddingBottom: 24 + insets.bottom }
       <ScrollView keyboardShouldPersistTaps="handled">   // taps on Send/attach work without a dismiss
-        {/* category chips, <TextInput multiline>, attach buttons, Submit */}
+        {/* <TextInput multiline> with mic, icon tools, attachments, Send */}
       </ScrollView>
     </View>
   </KeyboardAvoidingView>

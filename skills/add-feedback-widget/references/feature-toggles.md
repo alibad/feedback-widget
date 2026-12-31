@@ -1,14 +1,14 @@
 # Feature Modes and Toggles
 
-Build from Core upward. Optional capability is disabled unless the request selects it and its dependencies are safe and configured.
+A product surface starts from the default reporting experience in [SKILL.md](../SKILL.md). Build from Core only for a bare or setup-blocked install. Turning off a capability that already exists needs the owner's explicit yes.
 
-This governs a first install into an unknown host. A surface that is already a shipping product's own feedback widget is held to the higher, platform-specific floor in [platform-baselines.md](platform-baselines.md) instead — the full capture set on web, a deliberately smaller touch-shaped set on native mobile. The table below still describes how each capability is wired; the baseline decides which ones a product surface owes.
+This governs a first install into an unknown host. A surface that is already a shipping product's own feedback widget is held to the higher, platform-specific floor in [platform-baselines.md](platform-baselines.md) instead — the full capture set on web, and every tool the platform supports on native mobile. The table below still describes how each capability is wired; the baseline decides which ones a product surface owes.
 
 ## Core
 
 Core includes:
 
-- title, description, category, and sanitized route/page context;
+- one note, and sanitized route/page context with quiet device details;
 - optional web element metadata;
 - server-side tracker issue creation.
 
@@ -34,7 +34,7 @@ When a capability is omitted, also omit its state, permission request, payload f
 
 ## Diagnostics
 
-Route/page and app version may be included as ordinary context. Browser metadata, DOM, console, and network diagnostics are separate opt-ins and default off. Do not initialize collectors for capabilities that are not enabled.
+Route/page, app version, device type, system, browser, screen size, and language always go with a report, silently. DOM, console, and network diagnostics are separate opt-ins and default off. Do not initialize collectors for capabilities that are not enabled.
 
 ## Notifications
 

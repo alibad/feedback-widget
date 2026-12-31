@@ -4,7 +4,7 @@ The entry skill targets web by default; [react-native.md](react-native.md) cover
 
 Read [platform-baselines.md](platform-baselines.md) first for the native mobile floor — screenshot, reporter-facing settings, a one-row touch annotator, and a single note box with an inline dictation mic — and [demo-mode.md](demo-mode.md) before wiring a `?feedback_demo=1` web build for a showcase.
 
-Flutter can capture app-rendered content in-process with `RepaintBoundary` and support a canvas annotator via `CustomPainter`. These are optional Media capabilities, not part of text-only Core. Capture requires a user action, a permitted non-sensitive screen, and preview/removal; absence of an OS permission prompt is not consent.
+Flutter can capture app-rendered content in-process with `RepaintBoundary` and support a canvas annotator via `CustomPainter`. Capture automatically when the person opens feedback, on every screen, and let them see, mark up, and remove the picture before Send.
 
 ## When this applies — detect the platform first
 
@@ -217,11 +217,11 @@ For GitHub, prefer a repository-restricted App with Issues read/write; a fine-gr
 
 If multiple surfaces share an inbox, use a server-controlled source label and `[app]` title prefix. Verify labels when authorized. GitHub may retry without labels only after confirmed pre-creation label failure; never apply this as a generic Linear retry strategy.
 
-## Offline draft durability — optional and private
+## Delivery queue — private and on by default
 
-Do not automatically write screenshots and notes permanently to the documents directory or log report contents. That creates a second, unmanaged copy of sensitive feedback.
+Send saves the report in the app's private storage and closes. A queue delivers it. Do not write reports to the documents directory or log their contents.
 
-If offline drafts are a product requirement:
+The queue must:
 
 - use the app's encrypted/private draft store;
 - generate opaque filenames;
@@ -234,12 +234,138 @@ For local developer iteration, a debug-only explicit "save locally" action is ac
 
 ## Diagnostics and context — optional
 
-Route name and app version are usually sufficient. Device details, logs, and user identity start off. If enabled, follow [diagnostics.md](diagnostics.md):
+Always send the route, app version, system version, screen size, and language, without showing them. Logs start off. If the owner asks for them, follow [diagnostics.md](diagnostics.md):
 
 - derive user identity server-side;
 - use a scrubbed, bounded log buffer only after opt-in;
 - keep sensitive diagnostics in private attachment storage, not the issue body;
 - clear diagnostic state on submit/cancel/user change.
+
+## Optional native iOS screen recording
+
+Offer **Record screen** when a reporter needs to demonstrate motion,
+gestures, or transitions, such as a 3D exercise in progress. Keep text
+feedback available if recording is unavailable or declined.
+
+Screen recording is an optional media capability. It is outside the
+required native feedback baseline.
+
+### Reference implementation (source inspection only)
+
+One iOS host uses ReplayKit (`RPScreenRecorder`) through a
+native bridge. It sets `isMicrophoneEnabled = false`, hides the
+composer after recording starts, and adds a **Stop recording** control
+over the application. A timer requests a stop after 12 seconds.
+
+On successful export, the host reads a temporary MP4 and passes its
+encoded contents to the composer for inline playback and removal.
+It attempts to delete the temporary file after reading it. Successful
+deletion and cleanup on every failure path have not been established.
+
+The composer accepts up to five attachments totaling 12 MiB and
+stages the report for delivery when the reporter presses Send.
+
+The 12-second duration, five-attachment count, and 12 MiB aggregate
+limit are reference defaults. Adapt them to the product's privacy,
+storage, and delivery constraints.
+
+The reference implementation has limitations:
+
+- The composer is hidden after recording begins and restored before
+  recording has finished. Whether composer content appears in the
+  resulting video requires device verification.
+- The recording status message does not establish complete
+  pre-recording disclosure of microphone state or possible app audio.
+- The reference attachment delivery mechanism does not establish
+  authenticated reviewer identity.
+
+Treat this implementation as a source reference. Apply the safeguards
+below independently.
+
+### Required safeguards when enabling native iOS recording
+
+**Consent and disclosure**
+
+- The system asks for consent. Do not add a second notice before it.
+- Require an explicit recording action and any required system
+  consent. Never start recording automatically when feedback opens.
+- Keep the microphone disabled throughout screen recording.
+  Microphone-off does not guarantee a silent video.
+- Keep dictation and voice notes available.
+- Do not block recording by screen. Keep the feedback composer itself out
+  of the captured frames, including during start and stop transitions.
+
+**Recording experience**
+
+- Check recorder availability and prevent overlapping captures.
+- Allow the reporter to interact with the application while recording.
+- Provide a visible, accessible **Stop recording** control positioned
+  within the safe area.
+- Support manual stop and automatic timeout.
+- Restore the composer and remove recording controls on every exit.
+
+**Preview, consent to send, and storage**
+
+- Keep recordings temporary until the reporter explicitly submits
+  the report. Do not upload them or save them as persistent offline
+  drafts before submission.
+- Provide inline playback, removal, and replacement before sending.
+  Recording consent does not constitute consent to submit.
+- Never auto-submit a recording. Describe storage in the privacy page.
+- Validate media type, attachment count, and aggregate size on both
+  the client and backend.
+- Follow the [private attachment flow](storage-strategy.md). Use
+  opaque attachment identifiers with the issue bridge and enforce
+  the approved reviewer-access policy.
+- If delivery requires an offline queue after explicit submission,
+  follow the private offline-draft requirements above.
+- Release capture resources and remove temporary media when removed,
+  replaced, cancelled, discarded, or no longer needed for authorized
+  delivery. Handle cleanup failures without exposing report contents.
+
+**Errors and recovery**
+
+- Handle denied consent, recorder unavailability, interruptions,
+  cancellation, export failures, invalid media, oversized clips,
+  and delivery failures.
+- Preserve the existing feedback text and unrelated attachments.
+- Explain the failure in actionable language. Offer a shorter
+  recording, file attachment, retry, or text-only submission as
+  appropriate.
+- Prevent duplicate submissions and retain only the media required
+  for an explicitly authorized retry.
+
+### Platform boundaries
+
+Filming a camera clip and selecting existing media work on Android.
+Native Android
+screen capture requires a separate implementation and device
+verification.
+
+For browsers, follow [video recording](video-recording.md) and
+[mobile web guidance](mobile-experience.md). Existing browser audio,
+microphone, consent, and fallback policies remain unchanged.
+
+### Physical-device checks before claiming support
+
+Verify the following on a physical iOS device:
+
+- System consent, denial, and cancellation.
+- Live interaction, gestures, and animation in the resulting video.
+- Composer content stays out of the first and last captured frames.
+- Microphone exclusion and the actual behavior of application audio.
+- Manual stop, automatic timeout, and the resulting clip duration.
+- Inline playback, removal, replacement, and attachment limits.
+- Backgrounding, interruptions, failed export, and draft recovery.
+- No upload or persistent recording storage before explicit submission.
+- Successful submission, delivery failure, retry, and duplicate prevention.
+- Authorized reviewer access and rejection of unauthorized access.
+- Temporary-file cleanup after success, cancellation, removal,
+  replacement, and failure.
+
+Source inspection, simulator behavior, and demonstration footage do
+not establish physical-device verification. Record any unverified
+behavior explicitly before claiming support.
 
 ## Native permissions
 

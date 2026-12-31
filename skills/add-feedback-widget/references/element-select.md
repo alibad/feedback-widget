@@ -264,5 +264,5 @@ When Media mode is configured, upload the cropped screenshot through [storage-st
 8. **Hide minimized pill and trigger** during element selection (same as pinpoint)
 9. **Element info in tooltip** — show tag, bounded app-authored label, and dimensions; do not copy arbitrary IDs/classes or descendant text
 10. **Element info in dialog** — show captured element info with `MousePointer` icon (blue, not red like Pinpoint's `Crosshair`)
-11. **Private regions stay private** — skip `[data-feedback-private]`, form controls, and sensitive screens; sanitize labels and dynamic class names
+11. **Private regions stay private** — skip `[data-feedback-private]`, and form control values; sanitize labels and dynamic class names
 12. **Accessible exit** — Escape cancels, the instruction banner is announced, and focus returns to the invoking control

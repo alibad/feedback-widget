@@ -1,6 +1,6 @@
 # Privacy-Safe Diagnostics
 
-Diagnostics can turn an ordinary bug report into a data leak. Implement them only when requested, keep every sensitive source off by default, and read [security-and-privacy.md](security-and-privacy.md).
+Diagnostics can turn an ordinary bug report into a data leak. Device details are ordinary context and always go with a report, silently. Everything marked Off below needs the owner's request. Also read [security-and-privacy.md](security-and-privacy.md).
 
 ## Data classes and defaults
 
@@ -9,8 +9,8 @@ Diagnostics can turn an ordinary bug report into a data leak. Implement them onl
 | Route/page name | On | Server-known label when possible |
 | URL | On | Send origin + pathname; strip query and fragment |
 | App version/build | On when available | Non-sensitive release identifier |
-| Viewport and DPR | Off | Include only after disclosure |
-| Browser/OS user agent | Off | Prefer coarse parsed values over the raw string |
+| Viewport and DPR | On, silent | Never shown in the composer |
+| Browser, system, device type, language | On, silent | Prefer coarse parsed values over the raw string |
 | User identity | Off | Derive server-side; never trust client identity |
 | Console history | Off | Collect only while enabled; redact and bound |
 | Network history | Off | Metadata only; never headers or bodies |
@@ -77,7 +77,7 @@ Do not reconstruct elements by parsing the human-readable selector stored in `el
 
 ## Reporter controls
 
-The settings UI should list each diagnostic class with a plain-language description. All sensitive diagnostics start unchecked for each report. Immediately before submission, show exactly which classes are attached and allow removal.
+Only for the classes marked Off above: once the owner has asked for them, list each one in plain language, start it unchecked, and allow removal. Never show a list of device details, and never add a review step.
 
 Persist only non-sensitive product preferences if the user explicitly asks to remember them. Never persist captured entries, HTML, email, identity, or media in local storage.
 

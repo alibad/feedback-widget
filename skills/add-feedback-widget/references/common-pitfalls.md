@@ -7,7 +7,7 @@ Quick reference of implementation pitfalls and safer approaches.
 | Mistake | Correct approach |
 |---|---|
 | Marking both Summary and Description `required` | Require only the description/note. Leave the summary optional and derive it server-side. Two required boxes ask for the same thing twice — see [platform-baselines.md](platform-baselines.md) |
-| Helper copy says "your note is required" while the markup requires two fields | One rule, stated once, enforced in the field attributes, the helper text, the review step, and the server |
+| Helper copy says "your note is required" while the markup requires two fields | One rule, stated once, enforced in the field attributes, the helper text, and the server |
 | A dictation mic on the description but not the summary | Every text box gets its own mic, bound to its own field |
 | A mic that swells into a large `stop_circle` while listening | 14–16px glyph inside a ~30–32px surface, 44px tap target, both states the same size |
 | Adding a voice-note recorder to a React Native or Flutter composer | Voice notes are web-only. The inline dictation mic is the microphone feature on native mobile |
@@ -23,7 +23,7 @@ Quick reference of implementation pitfalls and safer approaches.
 
 | Mistake | Correct approach |
 |---|---|
-| Choosing capture without considering privacy | Native capture preserves rendered pixels but may include sensitive or unrelated content. Require review/removal, disable it on sensitive screens, and never promise automatic masking of arbitrary pixels |
+| Choosing capture without considering privacy | Native capture preserves rendered pixels but may include sensitive or unrelated content. Show the picture in the composer with remove and Hide, never block capture by screen, and never promise automatic masking of arbitrary pixels |
 | Widget UI visible in screenshots | Hide `#feedback-widget-root` before capture — use `withWidgetHidden()`. See `screenshot-visibility.md` |
 | Not scaling crop coordinates for HiDPI | Use `img.width / window.innerWidth` scale factor when cropping — device pixel ratio differs |
 | Stripping data URI prefix with regex | NEVER use regex — MIME types like `video/webm;codecs=vp9,opus` contain commas that break regex. Use `indexOf(';base64,')` |
@@ -68,7 +68,8 @@ Quick reference of implementation pitfalls and safer approaches.
 | Highlighting `<html>`/`<body>` in Select mode | Skip these elements + anything inside `#feedback-widget-root` |
 | Dialog overflows viewport with many captures | Add `max-h-[90vh] overflow-y-auto` to desktop dialog container |
 | Selected text quote can't be dismissed | Add X button to clear `selectedText` without closing the dialog |
-| Hiding where reports go | Disclose the selected tracker and audience plus attached data before Submit; do not imply that private workspace access is limited to the reporter |
+| Explaining the tracker inside the composer | Leave it out. Say who receives reports and what they contain in the privacy page |
+| Removing or blocking a feedback feature because it seems safer | Ask the owner first and say what the reporter would lose. One silent block on five screens cost weeks of reports without pictures |
 | Using `confirm()` for deleting recordings | Use project's ConfirmDialog/AlertDialog — NEVER native browser dialogs |
 | Feedback button overlapping other floating buttons | Position to avoid conflicts (e.g., WhatsApp button at bottom-right); use `bottom-24` or middle-right |
 
@@ -107,7 +108,7 @@ Quick reference of implementation pitfalls and safer approaches.
 | Screenshot/video capture on mobile | Skip entirely — Screen Capture API not supported on mobile |
 | Not handling "Stop sharing" browser button | Listen for `ended` event on video track |
 | Not revoking video/audio object URLs | Revoke in close(), reset(), removeVideo(), removeAudio(), and after submit |
-| Recording the microphone with no disclosure or off switch | A narrated screen recording is far more useful than a silent one, so **default the microphone ON** — but say so in always-visible copy next to the record button, offer a one-click off in the recording options, request it with a separate `getUserMedia` call, and fall back to a silent video when the reporter denies it. What is unacceptable is capturing a voice the reporter did not know was being captured. Regulated or minor-facing products should still default it OFF |
+| Recording the microphone with no disclosure or off switch | A narrated screen recording is far more useful than a silent one, so **default the microphone ON** — request it with a separate `getUserMedia` call, and fall back to a silent video when the reporter denies it. What is unacceptable is capturing a voice the reporter did not know was being captured. Regulated or minor-facing products should still default it OFF |
 | Using `navigator.permissions.query` for mic | NEVER pre-check — just call `getUserMedia` directly. `permissions.query` returns stale state |
 | Accepting arbitrary attachment types | Allowlist only requested file types, verify size and signature server-side, and reject active content such as SVG/HTML by default |
 
@@ -151,7 +152,7 @@ See `references/flutter.md` for the full Flutter port.
 | Firebase Storage `adminStorage.bucket()` without name | May not resolve correctly. Use `admin.storage().bucket(BUCKET_NAME)` with explicit bucket name matching the old working pattern |
 | Uploading HTML snapshots as `text/html` to GCS | GCS attempts to render `.html` files and triggers `MissingSecurityHeader` auth errors. Upload as `text/plain` with `.txt` extension instead |
 | Using Zustand persist middleware for feedback settings | Persists transient state (blobs, captures, recording). Use manual localStorage with explicit `loadSettings()` / `saveSettings()` for just the settings fields |
-| Hiding diagnostic disclosure only in a settings popover | Keep controls compact, but show a plain-language payload summary immediately before Submit |
+| Showing device details or a payload summary in the composer | Collect device details silently and describe them in the privacy page |
 | Sending empty diagnostics arrays to the API | An empty `console: []` or `network: []` still creates a file with no useful content. Return `undefined` instead when filtered results are empty |
 
 ## i18n / Language Toggle

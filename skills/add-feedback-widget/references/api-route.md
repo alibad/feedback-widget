@@ -22,7 +22,8 @@ Use the project's schema library. Keep Core small and make optional fields expli
 type FeedbackRequest = {
   title?: string;      // optional — see "One required text box"
   description: string; // the required field
-  category: 'bug' | 'feature' | 'ui-ux' | 'general';
+  category?: 'bug' | 'feature' | 'ui-ux' | 'general'; // legacy; the composer never asks, default 'general'
+  device?: string;     // bounded: type, system, browser, screen size, language
   page: { name?: string; path: string };
   source?: 'web' | 'app';
   captures?: Array<{

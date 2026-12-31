@@ -179,8 +179,8 @@ Same as screenshots:
 3. **Auto-stop at 60 seconds** — countdown timer with `clearInterval` cleanup
 4. **Always stop all tracks** — in `stopRecording`, `useEffect` cleanup, and component unmount
 5. **Revoke object URLs** — prevent memory leaks in close/reset/removeVideo
-6. **Microphone off by default** — request separately only after an explicit choice, so denial doesn't kill recording
+6. **Microphone on by default** — request it separately, so denial leaves a silent recording instead of none
 7. **NEVER pre-check mic with `permissions.query`** — just call getUserMedia directly (see `references/voice-notes.md`)
 8. **Check Permissions-Policy header** — must be `microphone=(self)` not `microphone=()` (see `references/permissions-policy.md`)
 9. **Capability-gated** — render only when `getDisplayMedia`, `MediaRecorder`, and the layout/input experience are supported
-10. **Review before submit** — the chosen surface may include unrelated or sensitive information
+10. **Playable and removable in the composer** — no separate review step
