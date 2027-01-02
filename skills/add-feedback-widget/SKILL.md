@@ -3,7 +3,7 @@ name: add-feedback-widget
 description: Add or improve an in-app feedback and bug-reporting flow that files actionable GitHub or Linear issues. Use for feedback buttons, visual bug reports, screenshots or recordings, diagnostic context, mobile feedback flows, and issue-resolution notifications in Next.js/React, React Native/Expo, or Flutter apps.
 metadata:
   author: alibad
-  version: 15.0.0
+  version: 15.1.0
 ---
 
 # Add an In-App Feedback Widget
@@ -138,13 +138,15 @@ Add one test that lists every tool and rule above for the product, and fails whe
 | Attach image or file | yes | yes | yes |
 | Voice note | yes | yes | yes |
 | Screen recording | yes | yes | when built and checked on a device |
-| Point at an element | yes | no DOM | no DOM |
+| Point at several parts of the page, queued in one report | yes | no DOM | no DOM |
 
 Name every "yes" that a product does not have yet, and why. Do not drop one quietly.
 
 Exercise the complete flow on a phone, including lost connection, restart with a waiting report, screenshot removal, keyboard dismissal, and one-handed markup. Check that one Send produces one issue.
 
 For web, use a client-side store consistent with the project. [captures-model.md](references/captures-model.md) defines the unified `captures[]` model.
+
+On web, selecting parts of a page builds a queue. Each pick highlights the part under the pointer, returns to the composer, and adds one numbered card with the part's name and a cropped picture of it. The reporter can pick again, remove a card's name or its picture separately, and send everything in one report. The issue lists the parts in the same order. Never store a single `selectedElement`: a second pick must add to the queue, not replace the first. The feature contract test picks two parts and checks that both reach the server.
 
 Required state behavior:
 

@@ -169,3 +169,7 @@ See `references/flutter.md` for the full Flutter port.
 | Putting reporter email in a hidden issue comment | Hidden comments remain repository/API data. Store issue-to-recipient mapping server-side |
 | Comparing webhook secrets with `==` | Verify `X-Hub-Signature-256` over the raw body and use a constant-time comparison |
 | Applying GitHub webhook rules to Linear | Verify Linear's raw-body signature, timestamp, tenant/team, and completed-state transition; see [linear.md](linear.md) |
+
+## Reports stop arriving after the site moves to a new address
+
+Two allowlists name the site's address: the endpoint's accepted origins and the bot check's hostnames. When a domain changes, both refuse every report, and a composer that closes at once makes the failure easy to miss. Update both before the move, keep the old address while it redirects, and test a request from the live address.

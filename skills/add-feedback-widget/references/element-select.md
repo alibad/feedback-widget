@@ -6,6 +6,10 @@ DevTools-like element inspector for web feedback. In Core mode it records bounde
 
 Users hover over page elements to see a highlight and summary, then click to select. Never collect form values, password/payment content, hidden text, or content inside `[data-feedback-private]`. Prefer stable app-provided identifiers (`data-testid`, component/route labels) over long class lists or copied text.
 
+## Selection Queue
+
+Selecting is repeatable. After each click, return to the composer with the new card at the end of the list, so the reporter can choose Select again for the next part. Keep earlier picks, the note, and attachments untouched. Set a clear limit (for example 8) and say so when it is reached. Give touch users a visible way to cancel, because phones have no Escape key. Keep Send in reach when the list grows longer than the screen. See [captures-model.md](captures-model.md) for the data and the cards.
+
 ## Split Button UI
 
 Select and Pinpoint share a single split button. Clicking the main area activates the current mode. A small chevron dropdown toggles between modes.

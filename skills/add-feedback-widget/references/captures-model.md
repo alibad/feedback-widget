@@ -5,7 +5,7 @@
 Instead of separate `screenshots[]` and `pinpointData` fields, the feedback store uses a single `captures[]` array. Each capture can hold element info, a screenshot, or both — and either part can be removed independently.
 
 This design ensures:
-- Users can select multiple elements (not just one)
+- Users can select multiple elements (not just one); this is required on web, not optional
 - Each selection's element info and screenshot are linked in the tracker issue
 - Users can remove a screenshot without losing the element info, or vice versa
 - Standalone screenshots (from Screenshot button, upload, paste) also live in captures
