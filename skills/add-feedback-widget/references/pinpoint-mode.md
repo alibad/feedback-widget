@@ -115,9 +115,13 @@ const handlePinpointClick = async (e: React.MouseEvent) => {
 - **Always call `store.restore()`** — to re-open the feedback dialog after capture
 - **Exclude private regions** — do not target or capture `[data-feedback-private]`; browser-level capture cannot safely redact arbitrary pixels
 
-## Pinpoint is desktop-only
+## Touch
 
-On mobile (touch devices), pinpoint mode is hidden because:
+Pinning also works on touch when the page is drawn into a canvas instead of captured through the Screen Capture API: one tap picks the spot, and the crosshair is painted onto the picture afterwards. Show a visible cancel control. A close-up around the spot reads better than a second full screenshot.
+
+## Native screen capture is desktop-only
+
+When the widget depends on native screen capture, hide pinpoint mode on touch devices because:
 - No hover cursor on touch devices (no visual crosshair feedback)
 - `elementFromPoint` is unreliable with touch
 - The Screen Capture API is not available on mobile

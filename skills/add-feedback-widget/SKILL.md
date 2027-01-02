@@ -3,7 +3,7 @@ name: add-feedback-widget
 description: Add or improve an in-app feedback and bug-reporting flow that files actionable GitHub or Linear issues. Use for feedback buttons, visual bug reports, screenshots or recordings, diagnostic context, mobile feedback flows, and issue-resolution notifications in Next.js/React, React Native/Expo, or Flutter apps.
 metadata:
   author: alibad
-  version: 15.1.0
+  version: 15.2.0
 ---
 
 # Add an In-App Feedback Widget
@@ -135,10 +135,14 @@ Add one test that lists every tool and rule above for the product, and fails whe
 |---|---|---|---|
 | Text box with dictation | yes | yes | yes |
 | Automatic screenshot and markup | yes | yes | yes |
+| Markup that can move, restyle, delete and undo a drawing | yes | yes | yes |
 | Attach image or file | yes | yes | yes |
 | Voice note | yes | yes | yes |
 | Screen recording | yes | yes | when built and checked on a device |
 | Point at several parts of the page, queued in one report | yes | no DOM | no DOM |
+| Pin one exact spot, marked in the picture | yes | no DOM | no DOM |
+| Several screenshots in one report | yes | yes | yes |
+| Minimize, then continue the same draft | yes | yes | yes |
 
 Name every "yes" that a product does not have yet, and why. Do not drop one quietly.
 
